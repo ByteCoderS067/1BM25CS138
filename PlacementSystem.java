@@ -1,10 +1,14 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-class Student {
-    String usn, name, branch;
+class PlacedStudent {
+    String usn;
+    String name;
+    String branch;
     double cgpa;
 
-    Student(String usn, String name, String branch, double cgpa) {
+    PlacedStudent(String usn, String name, String branch, double cgpa) {
         this.usn = usn;
         this.name = name;
         this.branch = branch;
@@ -18,22 +22,33 @@ class Student {
 
 public class PlacementSystem {
     public static void main(String[] args) {
-        ArrayList<Student> list = new ArrayList<>();
-        HashMap<String, Student> map = new HashMap<>();
+        ArrayList<PlacedStudent> list = new ArrayList<>();
+        HashMap<String, PlacedStudent> map = new HashMap<>();
 
-        Student s1 = new Student("1RV23CS001", "Aarav", "CSE", 8.9);
-        Student s2 = new Student("1RV23EC012", "Diya", "ECE", 9.2);
-        list.add(s1); map.put(s1.usn, s1);
-        list.add(s2); map.put(s2.usn, s2);
+        PlacedStudent s1 = new PlacedStudent("1BM25CS101", "Rahul", "CSE", 8.9);
+        PlacedStudent s2 = new PlacedStudent("1BM25EC045", "Sneha", "ECE", 9.2);
+        PlacedStudent s3 = new PlacedStudent("1BM25CS118", "Karthik", "CSE", 8.5);
 
-        System.out.println("Search Result: " + map.get("1RV23CS001"));
+        list.add(s1);
+        map.put(s1.usn, s1);
 
-        Student removed = map.remove("1RV23EC012");
-        list.remove(removed);
-        System.out.println("Removed 1RV23EC012.");
+        list.add(s2);
+        map.put(s2.usn, s2);
+
+        list.add(s3);
+        map.put(s3.usn, s3);
+
+        System.out.println("Searching 1BM25CS101:");
+        System.out.println(map.get("1BM25CS101"));
+
+        PlacedStudent removed = map.remove("1BM25EC045");
+        if (removed != null) {
+            list.remove(removed);
+            System.out.println("\nRemoved student: " + removed.usn);
+        }
 
         System.out.println("\nRegistered Students:");
-        Iterator<Student> it = list.iterator();
+        Iterator<PlacedStudent> it = list.iterator();
         while (it.hasNext()) {
             System.out.println(it.next());
         }

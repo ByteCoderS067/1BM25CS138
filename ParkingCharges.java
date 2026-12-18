@@ -4,7 +4,8 @@ interface ParkingCharge {
 }
 
 class VehicleParking {
-    String vehNo, vehType;
+    String vehNo;
+    String vehType;
     double hours;
 
     public VehicleParking(String vehNo, String vehType, double hours) {
@@ -14,7 +15,7 @@ class VehicleParking {
     }
 
     public void printDetails(double charge) {
-        System.out.println(vehType + " [" + vehNo + "] | Hours: " + hours + " | Charge: Rs. " + charge);
+        System.out.println(vehType + " (" + vehNo + ") - Parked for " + hours + " hrs | Charge: Rs. " + charge);
     }
 }
 
@@ -24,7 +25,11 @@ class TwoWheeler extends VehicleParking implements ParkingCharge {
     }
 
     public double calculateCharge() {
-        return hours <= 2 ? hours * 20 : 40 + (hours - 2) * 10;
+        if (hours <= 2) {
+            return hours * 20;
+        } else {
+            return 40 + (hours - 2) * 10;
+        }
     }
 
     public void displayParkingDetails() {
@@ -38,7 +43,11 @@ class FourWheeler extends VehicleParking implements ParkingCharge {
     }
 
     public double calculateCharge() {
-        return hours <= 2 ? hours * 50 : 100 + (hours - 2) * 30;
+        if (hours <= 2) {
+            return hours * 50;
+        } else {
+            return 100 + (hours - 2) * 30;
+        }
     }
 
     public void displayParkingDetails() {
@@ -46,12 +55,14 @@ class FourWheeler extends VehicleParking implements ParkingCharge {
     }
 }
 
-public class Parking{
+public class ParkingCharges {
     public static void main(String[] args) {
         ParkingCharge p;
-        p = new TwoWheeler("KA-01-1234", 4);
+
+        p = new TwoWheeler("KA-01-AB-1234", 4);
         p.displayParkingDetails();
-        p = new FourWheeler("DL-02-5678", 4);
+
+        p = new FourWheeler("KA-05-MJ-5678", 4);
         p.displayParkingDetails();
     }
 }

@@ -2,48 +2,52 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 class SeatAlreadyBookedException extends Exception {
-        public SeatAlreadyBookedException(String message) {
-        super(message);
+    public SeatAlreadyBookedException(String msg) {
+        super(msg);
     }
 }
 
 public class Reservation {
-    private static final int TOTAL_SEATS = 50;
-    private boolean[] bookedSeats = new boolean[TOTAL_SEATS + 1];
+    static final int TOTAL_SEATS = 50;
+    boolean[] booked = new boolean[TOTAL_SEATS + 1];
 
-    public void reserveSeat(int seatNumber) throws SeatAlreadyBookedException {
-        if (seatNumber < 1 || seatNumber > TOTAL_SEATS) {
-            throw new IllegalArgumentException("Error: Invalid seat number (" + seatNumber + "). Please choose a seat between 1 and " + TOTAL_SEATS + ".");
+    public void reserveSeat(int seat) throws SeatAlreadyBookedException {
+        if (seat < 1 || seat > TOTAL_SEATS) {
+            throw new IllegalArgumentException("Invalid seat number! Choose between 1 and " + TOTAL_SEATS + ".");
         }
-
-        if (bookedSeats[seatNumber]) {
-            throw new SeatAlreadyBookedException("Error: Seat number " + seatNumber + " is already booked!");
+        if (booked[seat]) {
+            throw new SeatAlreadyBookedException("Seat " + seat + " is already booked.");
         }
-
-        bookedSeats[seatNumber] = true;
-        System.out.println("Success: Seat number " + seatNumber + " has been successfully reserved for you.");
+        booked[seat] = true;
+        System.out.println("Seat " + seat + " booked successfully.");
     }
 
     public static void main(String[] args) {
-        Reservation system = new Reservation();
-        Scanner scanner = new Scanner(System.in);
+        Reservation bus = new Reservation();
+        Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter seat number to reserve (1 - 50): ");
+        // Pre-book a seat so SeatAlreadyBookedException can also be tested directly
+        bus.booked[5] = true;
 
         try {
-            int seat = scanner.nextInt();
-            system.reserveSeat(seat);
-        } catch (InputMismatchException e) {
-            System.out.println("Input Error: Please enter a valid numeric value for the seat number.");
-        } catch (SeatAlreadyBookedException e) {
-            System.out.println(e.getMessage());
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        } catch (Exception e) {
-            System.out.println("An unexpected error occurred: " + e.getMessage());
+            while (true) {
+                System.out.print("\nEnter seat number to book (1-50, or 0 to exit): ");
+                try {
+                    int seat = sc.nextInt();
+                    if (seat == 0) {
+                        break;
+                    }
+                    bus.reserveSeat(seat);
+                } catch (InputMismatchException e) {
+                    System.out.println("Please enter a valid number.");
+                    sc.nextLine(); // clear invalid input
+                } catch (SeatAlreadyBookedException | IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+            }
         } finally {
-            System.out.println("Transaction status: Reservation process completed.");
-            scanner.close();
+            System.out.println("Booking session ended.");
+            sc.close();
         }
     }
 }

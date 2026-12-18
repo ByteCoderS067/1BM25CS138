@@ -6,22 +6,26 @@ public class BusRoute {
 
         stops.addLast("Majestic");
         stops.addFirst("Banashankari");
-        stops.add(1, "Jayanagar"); 
-        System.out.println("Added stops successfully: " + stops);
+        stops.add(1, "Jayanagar");
+        stops.addLast("BTM Layout");
+        System.out.println("Initial bus route: " + stops);
 
-        String search = "Jayanagar";
-        if (stops.contains(search))
-            System.out.println("Found stop: " + search + " at index " + stops.indexOf(search));
-        else
-            System.out.println(search + " not found.");
+        String target = "Jayanagar";
+        if (stops.contains(target)) {
+            System.out.println(target + " found at index " + stops.indexOf(target));
+        } else {
+            System.out.println(target + " not found in route.");
+        }
 
-        if (stops.remove("Majestic"))
-            System.out.println("Removed 'Majestic' successfully.");
-        else
-            System.out.println("Stop not found.");
+        if (stops.remove("Majestic")) {
+            System.out.println("Removed stop: Majestic");
+        } else {
+            System.out.println("Majestic was not in the route.");
+        }
 
-        System.out.println("Removed at index 0: " + stops.remove(0));
+        String removedFirst = stops.remove(0);
+        System.out.println("Removed first stop (" + removedFirst + ")");
 
-        System.out.println("Final Route: " + stops);
+        System.out.println("Final bus route: " + stops);
     }
 }

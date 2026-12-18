@@ -14,9 +14,11 @@ abstract class EnergySource {
     public abstract double calculateEfficiency();
 
     public void displayDetails() {
+        System.out.println("Source ID: " + sourceID);
         System.out.println("Source Name: " + sourceName);
         System.out.println("Energy Generated: " + energyGenerated + " kWh");
-        System.out.println("Efficiency: " + calculateEfficiency());
+        System.out.println("Efficiency: " + calculateEfficiency() + "%");
+        System.out.println();
     }
 }
 
@@ -40,33 +42,34 @@ class WindEnergy extends EnergySource {
     }
 }
 
-public class Energy {
+public class EnergySources {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Enter the Solar Source ID: ");
+        System.out.print("Enter Solar Source ID: ");
         int solarID = sc.nextInt();
         sc.nextLine();
-        System.out.println("Enter Solar Source Name: ");
+        System.out.print("Enter Solar Source Name: ");
         String solarName = sc.nextLine();
-        System.out.println("Enter Solar Energy Generated (kWh): ");
+        System.out.print("Enter Solar Energy Generated (kWh): ");
         double solarUnits = sc.nextDouble();
-        
-        System.out.println("Enter the Wind Source ID: ");
+
+        System.out.print("\nEnter Wind Source ID: ");
         int windID = sc.nextInt();
-        sc.nextLine(); 
-        System.out.println("Enter Wind Source Name: ");
+        sc.nextLine();
+        System.out.print("Enter Wind Source Name: ");
         String windName = sc.nextLine();
-        System.out.println("Enter Wind Energy Generated (kWh): ");
+        System.out.print("Enter Wind Energy Generated (kWh): ");
         double windUnits = sc.nextDouble();
 
-        EnergySource sourceRef;
+        System.out.println("\nEnergy Source Report:");
+        EnergySource ref;
 
-        sourceRef = new SolarEnergy(solarID, solarName, solarUnits);
-        sourceRef.displayDetails();
+        ref = new SolarEnergy(solarID, solarName, solarUnits);
+        ref.displayDetails();
 
-        sourceRef = new WindEnergy(windID, windName, windUnits);
-        sourceRef.displayDetails();
+        ref = new WindEnergy(windID, windName, windUnits);
+        ref.displayDetails();
 
         sc.close();
     }

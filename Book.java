@@ -1,4 +1,4 @@
-class Book {
+public class Book {
     int bookId;
     String title;
     String author;
@@ -15,9 +15,10 @@ class Book {
     }
 
     void display() {
-        System.out.println("Book ID: " + bookId + " | Title: " + title + " | Author: " + author + " | Price: $" + price);
+        System.out.println("ID: " + bookId + ", Title: " + title + ", Author: " + author + ", Price: Rs. " + price);
     }
 
+    // Overloaded search methods
     boolean search(int searchId) {
         return this.bookId == searchId;
     }
@@ -26,49 +27,56 @@ class Book {
         return this.title.equalsIgnoreCase(searchTitle);
     }
 
-    Book getCostlierBook(Book otherBook) {
-        if (this.price > otherBook.price) {
+    // Compare price using object as parameter
+    Book getCostlierBook(Book other) {
+        if (this.price > other.price) {
             return this;
         } else {
-            return otherBook;
+            return other;
         }
     }
-}
 
-public class Book {
     public static void main(String[] args) {
-        Book b1 = new Book(101, "The Alchemist", "Paulo Coelho", 14.99);
-        Book b2 = new Book(102, "Clean Code", "Robert C. Martin", 35.50);
-        Book b3 = new Book(103, "1984", "George Orwell", 12.00);
+        Book b1 = new Book(101, "Let Us C", "Yashavant Kanetkar", 350.0);
+        Book b2 = new Book(102, "Java Complete Reference", "Herbert Schildt", 650.0);
+        Book b3 = new Book(103, "Data Structures", "Narasimha Karumanchi", 499.0);
 
-        Book[] library = {b1, b2, b3};
+        Book[] books = { b1, b2, b3 };
 
-        System.out.println("--- Book Details ---");
-        for (Book b : library) {
-            b.display();
+        System.out.println("Library Books:");
+        for (int i = 0; i < books.length; i++) {
+            books[i].display();
         }
 
-        System.out.println("\nTotal Books Created: " + Book.totalBooks);
+        System.out.println("\nTotal books added: " + Book.totalBooks);
 
-        System.out.println("\n--- Searching by ID (102) ---");
-        for (Book b : library) {
+        System.out.println("\nSearching for Book ID 102:");
+        boolean found = false;
+        for (Book b : books) {
             if (b.search(102)) {
-                System.out.print("Found: ");
                 b.display();
+                found = true;
             }
         }
-
-        System.out.println("\n--- Searching by Title (1984) ---");
-        for (Book b : library) {
-            if (b.search("1984")) {
-                System.out.print("Found: ");
-                b.display();
-            }
+        if (!found) {
+            System.out.println("Book not found.");
         }
 
-        System.out.println("\n--- Comparing Prices (b1 vs b2) ---");
+        System.out.println("\nSearching for Title 'Data Structures':");
+        found = false;
+        for (Book b : books) {
+            if (b.search("Data Structures")) {
+                b.display();
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("Book not found.");
+        }
+
+        System.out.println("\nComparing b1 and b2:");
         Book costlier = b1.getCostlierBook(b2);
-        System.out.print("Costlier Book: ");
+        System.out.print("Costlier book -> ");
         costlier.display();
     }
 }
